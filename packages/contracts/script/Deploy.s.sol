@@ -4,6 +4,7 @@ pragma solidity ^0.8.26;
 import {Script, console} from "forge-std/Script.sol";
 import {InvoiceNFT} from "../src/InvoiceNFT.sol";
 import {Marketplace} from "../src/Marketplace.sol";
+import {VellumPool} from "../src/VellumPool.sol";
 import {MockUSDC} from "../src/MockUSDC.sol";
 
 contract Deploy is Script {
@@ -27,11 +28,13 @@ contract Deploy is Script {
 
         InvoiceNFT nft = new InvoiceNFT(verifier, deployer);
         Marketplace market = new Marketplace(usdc, deployer);
+        VellumPool vinvPool = new VellumPool(address(nft), usdc, deployer, 500);
 
         vm.stopBroadcast();
 
         console.log("InvoiceNFT", address(nft));
         console.log("Marketplace", address(market));
+        console.log("VellumPool", address(vinvPool));
         console.log("USDC", usdc);
         console.log("Verifier", verifier);
         console.log("Deployer", deployer);

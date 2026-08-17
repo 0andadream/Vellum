@@ -9,6 +9,7 @@ BuildX AI Season hackathon MVP. One asset class: SME invoice financing / account
 3. Grok 4.6 underwrites it (authenticity, arithmetic, fraud, risk, bid hint).
 4. On **PASS**, mint an ERC-721 on X Layer. Metadata + document hash live on IPFS (Pinata) or `/api/meta/:id`.
 5. List into escrow. Buyer pays **native USDC**. NFT transfers.
+6. Or **deposit the NFT into `VellumPool`** → receive fungible **vINV** (vanilla ERC-20) → trade vINV/USDC on OKX DEX, or redeem USDC after mocked repayment.
 
 Repo: https://github.com/0andadream/Vellum
 
