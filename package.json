@@ -1,0 +1,16 @@
+{
+  "name": "vellum",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Vellum — AI-verified invoices, tokenized and traded on X Layer",
+  "scripts": {
+    "dev": "pnpm --filter web dev",
+    "build": "pnpm --filter web build",
+    "contracts:build": "cd packages/contracts && forge build",
+    "contracts:test": "cd packages/contracts && forge test -vv",
+    "contracts:deploy": "cd packages/contracts && forge script script/Deploy.s.sol --broadcast --verify"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

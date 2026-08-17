@@ -1,0 +1,60 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+html,
+body {
+  background: #0c0b09;
+  color: #f3ead3;
+}
+
+body {
+  min-height: 100vh;
+  background-image:
+    radial-gradient(1200px 600px at 10% -10%, rgba(196, 164, 106, 0.08), transparent 55%),
+    radial-gradient(900px 500px at 110% 10%, rgba(139, 46, 46, 0.12), transparent 50%),
+    linear-gradient(180deg, #0c0b09 0%, #100e0b 100%);
+}
+
+.paper {
+  background: linear-gradient(180deg, #f7efda 0%, #efe2c4 100%);
+  color: #1a1610;
+}
+
+.hairline {
+  border-color: rgba(243, 234, 211, 0.12);
+}
+
+input,
+textarea,
+select {
+  @apply w-full rounded-md bg-ink-700 px-3 py-2 text-sm text-paper outline-none ring-1 ring-paper/10 placeholder:text-paper/35 focus:ring-gold/50;
+}
+
+label {
+  @apply mb-1.5 block text-[11px] font-medium uppercase tracking-[0.16em] text-paper/55;
+}
+
+.btn {
+  @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-medium transition disabled:cursor-not-allowed disabled:opacity-40;
+}
+
+.btn-gold {
+  @apply btn bg-gold text-ink hover:bg-gold-200;
+}
+
+.btn-wax {
+  @apply btn bg-wax text-paper hover:bg-wax-400;
+}
+
+.btn-ghost {
+  @apply btn border border-paper/15 text-paper hover:border-gold/50 hover:text-gold-200;
+}
+
+.chip {
+  @apply inline-flex items-center rounded-full border border-paper/15 px-2.5 py-0.5 text-[11px] uppercase tracking-[0.14em] text-paper/70;
+}
