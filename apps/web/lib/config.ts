@@ -20,12 +20,17 @@ export function addresses() {
     invoiceNft: (process.env.NEXT_PUBLIC_INVOICE_NFT || "") as Address,
     marketplace: (process.env.NEXT_PUBLIC_MARKETPLACE || "") as Address,
     usdc: (process.env.NEXT_PUBLIC_USDC || "") as Address,
+    pool: (process.env.NEXT_PUBLIC_VELLUM_POOL || "") as Address,
   };
 }
 
 export function hasContracts() {
   const a = addresses();
   return Boolean(a.invoiceNft && a.marketplace && a.usdc);
+}
+
+export function hasPool() {
+  return Boolean(addresses().pool);
 }
 
 export const MINT_TYPES = {

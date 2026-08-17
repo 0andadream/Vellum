@@ -4,8 +4,8 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useAccount, usePublicClient, useWriteContract, useWaitForTransactionReceipt, useReadContract } from "wagmi";
 import { ConnectButton } from "@rainbow-me/rainbowkit";
-import { addresses, hasContracts } from "@/lib/config";
-import { invoiceNftAbi, marketplaceAbi, erc20Abi } from "@/lib/abi";
+import { addresses, hasContracts, hasPool } from "@/lib/config";
+import { invoiceNftAbi, marketplaceAbi, erc20Abi, vellumPoolAbi } from "@/lib/abi";
 import { formatUsdc, parseUsdc } from "@/lib/format";
 
 type Holding = {
@@ -139,16 +139,69 @@ export default function PortfolioPage() {
             <p className="font-mono text-xs text-gold">#{h.tokenId.toString()}</p>
             <h2 className="mt-1 font-serif text-2xl">{h.invoice ?? `Invoice ${h.tokenId}`}</h2>
             {h.face && <p className="mt-2 text-paper/60">Face ${Number(h.face).toLocaleString()}</p>}
-            <div className="mt-5 flex items-center justify-between gap-3">
+            <div className="mt-5 flex flex-wrap items-center justify-between gap-3">
               <Link href={`/asset/${h.tokenId}`} className="text-sm text-gold-200">
                 Open
               </Link>
-              <ListForm tokenId={h.tokenId} suggested={h.face} />
+              <div className="flex flex-wrap items-center gap-2">
+                <DepositButton tokenId={h.tokenId} />
+                <ListForm tokenId={h.tokenId} suggested={h.face} />
+              </div>
             </div>
           </article>
         ))}
       </div>
     </div>
+  );
+}
+
+function DepositButton({ tokenId }: { tokenId: bigint }) {
+  const addrs = addresses();
+  const { writeContract, data: hash, isPending } = useWriteContract();
+  const { isLoading } = useWaitForTransactionReceipt({ hash });
+  const { data: approved } = useReadContract({
+    address: addrs.invoiceNft,
+    abi: invoiceNftAbi,
+    functionName: "getApproved",
+    args: [tokenId],
+    query: { enabled: hasPool() },
+  });
+  const { data: preview } = useReadContract({
+    address: addrs.pool,
+    abi: vellumPoolAbi,
+    functionName: "previewDeposit",
+    args: [tokenId],
+    query: { enabled: hasPool() },
+  });
+  if (!hasPool()) return null;
+  const needApprove = approved?.toLowerCase() !== addrs.pool.toLowerCase();
+  const shares = preview?.[0];
+
+  return (
+    <button
+      className="btn-ghost !px-3 !py-1.5 text-xs"
+      disabled={isPending || isLoading}
+      title={shares !== undefined ? `≈ ${formatUsdc(shares)} vINV` : "Deposit into vINV pool"}
+      onClick={() => {
+        if (needApprove) {
+          writeContract({
+            address: addrs.invoiceNft,
+            abi: invoiceNftAbi,
+            functionName: "approve",
+            args: [addrs.pool, tokenId],
+          });
+        } else {
+          writeContract({
+            address: addrs.pool,
+            abi: vellumPoolAbi,
+            functionName: "deposit",
+            args: [tokenId],
+          });
+        }
+      }}
+    >
+      {needApprove ? "Approve pool" : shares !== undefined ? `Pool · ${formatUsdc(shares)} vINV` : "Deposit pool"}
+    </button>
   );
 }
 

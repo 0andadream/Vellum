@@ -14,14 +14,15 @@ export default function HomePage() {
           <p className="mt-6 max-w-xl text-lg leading-relaxed text-paper/70">
             Vellum is an AI-gated marketplace for a single real-world asset: SME trade invoices.
             Grok reads the document, scores risk, flags fraud, and only then allows an NFT mint on
-            X Layer. Buyers settle in native USDC.
+            X Layer. Deposit that NFT into the pool to mint fungible <span className="text-gold-200">vINV</span> —
+            a vanilla ERC-20 that can pair with USDC on OKX DEX.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <Link href="/originate" className="btn-gold">
               Originate an invoice
             </Link>
-            <Link href="/market" className="btn-ghost">
-              Browse the desk
+            <Link href="/pool" className="btn-ghost">
+              Open the vINV pool
             </Link>
           </div>
         </div>
@@ -54,12 +55,13 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="grid gap-4 md:grid-cols-4">
+      <section className="grid gap-4 md:grid-cols-5">
         {[
           ["01", "Connect", "OKX Wallet or any injected wallet on X Layer."],
           ["02", "Upload", "Invoice PDF or image plus the claim form."],
           ["03", "Verify", "Grok checks authenticity, arithmetic, and fraud."],
-          ["04", "Trade", "Mint the NFT, list it, settle in USDC escrow."],
+          ["04", "Mint", "PASS-gated Invoice NFT on X Layer."],
+          ["05", "Pool", "Deposit the NFT, mint vINV, trade vs USDC."],
         ].map(([n, t, d]) => (
           <div key={n} className="rounded-xl border border-paper/10 bg-ink-800/60 p-5">
             <p className="font-mono text-xs text-gold">{n}</p>

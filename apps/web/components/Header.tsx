@@ -6,6 +6,7 @@ import { ConnectButton } from "@rainbow-me/rainbowkit";
 
 const links = [
   { href: "/originate", label: "Originate" },
+  { href: "/pool", label: "Pool" },
   { href: "/market", label: "Market" },
   { href: "/portfolio", label: "Portfolio" },
 ];
